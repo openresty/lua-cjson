@@ -34,6 +34,11 @@ end
 -- 0    Empty table
 -- >0   Highest index in the array
 local function is_array(table)
+    local n = table.n
+    if type(n) == "number" and n >= 0 and math.floor(n) == n then -- Fast path
+        return n
+    end
+
     local max = 0
     local count = 0
     for k, v in pairs(table) do
@@ -185,22 +190,30 @@ local function compare_values(val1, val2)
         return val1 == val2
     end
 
+    if val1.n and val2.n and val1.n ~= val2.n then
+        return false
+    end
+
     -- check_keys stores all the keys that must be checked in val2
     local check_keys = {}
     for k, _ in pairs(val1) do
-        check_keys[k] = true
+        if k ~= "n" then
+            check_keys[k] = true
+        end
     end
 
     for k, v in pairs(val2) do
-        if not check_keys[k] then
-            return false
+        if k ~= "n" then
+            if not check_keys[k] then
+                return false
+            end
+    
+            if not compare_values(val1[k], val2[k]) then
+                return false
+            end
+    
+            check_keys[k] = nil
         end
-
-        if not compare_values(val1[k], val2[k]) then
-            return false
-        end
-
-        check_keys[k] = nil
     end
     for k, _ in pairs(check_keys) do
         -- Not the same if any keys from val1 were not found in val2
