@@ -1855,7 +1855,7 @@ static void json_parse_array_context(lua_State *l, json_parse_t *json)
     /* Handle empty arrays */
     if (token.type == T_ARR_END) {
         lua_pushinteger(l, 0);
-        lua_setfield(l, 1, "n");
+        lua_setfield(l, -2, "n");
         json_decode_ascend(json);
         return;
     }
@@ -1868,7 +1868,7 @@ static void json_parse_array_context(lua_State *l, json_parse_t *json)
 
         if (token.type == T_ARR_END) {
             lua_pushinteger(l, i);
-            lua_setfield(l, 1, "n");
+            lua_setfield(l, -2, "n");
             json_decode_ascend(json);
             return;
         }
