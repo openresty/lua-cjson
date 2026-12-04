@@ -1229,7 +1229,7 @@ static int json_append_data(lua_State *l, json_config_t *cfg,
                 raw = 1;
                 len = get_tbl_nlen(l);
                 if (len < 0)
-                    len = lua_objlen(l, tPos);
+                    len = lua_objlen(l, -1);
             } else {
                 raw = 0;
                 if (luaL_getmetafield(l, -1, "__len")) {
